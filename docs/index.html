@@ -120,7 +120,7 @@ render();
 Promise.all([load('tin-rieng.json'),load('news.json')]).then(([a,b])=>{news=[...a,...b];render()});
 
 // Cộng đồng: điền 2 giá trị lấy từ Firebase (Project settings)
-const PROJECT_ID='DIEN_PROJECT_ID', API_KEY='DIEN_WEB_API_KEY';
+const PROJECT_ID='tu-dong-hoa-cfef8', API_KEY='AIzaSyBT4KZO7afWdVCHN7v-CMBdkBRPBPQebgg';
 const API='https://firestore.googleapis.com/v1/projects/'+PROJECT_ID+'/databases/(default)/documents/posts?key='+API_KEY;
 const say=t=>{$('#status').textContent=t;$('#status').hidden=!t};
 async function loadPosts(){
