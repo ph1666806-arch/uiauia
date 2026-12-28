@@ -139,5 +139,47 @@ $('#fPosts').onsubmit=async e=>{
   btn.disabled=false};
 loadPosts();
 </script>
+  <script>
+(()=>{
+const DB='https://firestore.googleapis.com/v1/projects/'+PROJECT_ID+'/databases/(default)/documents/terms';
+const box=document.createElement('form');
+box.innerHTML='<button type="button" id="tBtn" class="p">Dịch Anh → Việt từ đang gõ</button><p id="tMsg" class="m"></p>'+
+ '<div id="tAdd" hidden><input id="tVi" maxlength="300" aria-label="Nghĩa tiếng Việt"><button class="p">Thêm vào từ điển</button></div>';
+$('#q').after(box);
+const msg=t=>$('#tMsg').textContent=t;
+const find=w=>BASE.find(t=>t.title.toLowerCase()===w.toLowerCase());
+let word='';
+$('#q').addEventListener('input',()=>{$('#tAdd').hidden=true;msg('')});
+box.onsubmit=async e=>{
+  e.preventDefault();
+  const vi=$('#tVi').value.trim();
+  if($('#tAdd').hidden||!vi)return;
+  const id=encodeURIComponent(word.toLowerCase().replace(/\//g,'-'));
+  try{
+    const r=await fetch(DB+'?documentId='+id+'&key='+API_KEY,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({fields:{title:{stringValue:word},body:{stringValue:vi}}})});
+    if(!r.ok)throw 0;
+    BASE.push({title:word,body:vi});$('#tAdd').hidden=true;msg('Đã thêm vào từ điển.');render();
+  }catch{msg('Chưa thêm được. Có thể từ đã có hoặc chưa cập nhật Rules.')}
+};
+$('#tBtn').onclick=async()=>{
+  word=$('#q').value.trim();$('#tAdd').hidden=true;
+  if(!word||word.length>100)return msg('Hãy gõ một từ tiếng Anh vào ô tìm kiếm.');
+  const old=find(word);
+  if(old)return msg('Đã có trong từ điển: '+old.body);
+  msg('Đang dịch…');
+  try{
+    const d=await (await fetch('https://api.mymemory.translated.net/get?langpair=en|vi&q='+encodeURIComponent(word))).json();
+    if(Number(d.responseStatus)!==200)throw 0;
+    $('#tVi').value=d.responseData.translatedText;$('#tAdd').hidden=false;
+    msg('Kiểm tra và sửa nghĩa nếu cần, rồi bấm thêm.');
+  }catch{msg('Chưa dịch được, thử lại sau.')}
+};
+fetch(DB+'?pageSize=300&key='+API_KEY,{cache:'no-store'}).then(r=>r.json()).then(d=>{
+  for(const x of d.documents||[]){const t=x.fields.title.stringValue;if(!find(t))BASE.push({title:t,body:x.fields.body.stringValue})}
+  render();
+}).catch(()=>{});
+})();
+</script>
 </body>
 </html>
