@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trạm Tự Động Hoá</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef1f3;--card:#fff;--ink:#17232d;--mute:#55656f;--line:#c9d2d8;--steel:#1f3442;--amber:#f2b705;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#101a21;--card:#18262f;--ink:#e6edf1;--mute:#9fb0bb;--line:#2e414d;--steel:#22394a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101a21;--card:#18262f;--ink:#e6edf1;--mute:#9fb0bb;--line:#2e414d;--steel:#22394a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Be Vietnam Pro',system-ui,sans-serif}
+header{background:var(--steel);color:#fff;border-bottom:6px solid var(--amber)}
+.w{max-width:760px;margin:auto;padding:16px}
+h1{margin:8px 0;font-weight:800;font-size:1.8rem}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+button,input,textarea{font:inherit;border-radius:6px;border:1px solid var(--line);padding:8px 12px}
+input,textarea{width:100%;background:var(--card);color:var(--ink);margin-bottom:8px}
+button{cursor:pointer;background:var(--card);color:var(--ink)}
+button.p,nav button[aria-selected=true]{background:var(--amber);color:#17232d;border-color:var(--amber);font-weight:600}
+article,form{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px;overflow-wrap:anywhere}
+article h3{margin:0;font-size:1.1rem}
+article p{margin:6px 0;white-space:pre-wrap}
+small,.m{color:var(--mute)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>Trạm Tự Động Hoá</h1>
+<nav id="nav">
+<button data-t="news" aria-selected="true">Tin công nghệ</button>
+<button data-t="dict">Từ vựng chuyên ngành</button>
+<button data-t="posts">Cộng đồng</button>
+</nav>
+</div></header>
+<main class="w">
+<p id="status" class="m" role="status" hidden></p>
+
+<section id="news">
+<div id="lNews"></div>
+</section>
+
+<section id="dict" hidden>
+<input id="q" type="search" placeholder="Tìm tiếng Anh hoặc tiếng Việt, ví dụ: sensor, biến tần" aria-label="Tìm từ vựng">
+<div id="lDict"></div>
+</section>
+
+<section id="posts" hidden>
+<form id="fPosts">
+<input name="author" placeholder="Tên của bạn" required maxlength="50">
+<input name="title" placeholder="Tiêu đề bài viết" required maxlength="150">
+<textarea name="body" rows="5" placeholder="Bạn muốn chia sẻ điều gì?" required maxlength="5000"></textarea>
+<button class="p">Đăng bài</button>
+</form>
+<div id="lPosts"></div>
+</section>
+</main>
+<script>
+const BASE=`PLC|Bộ điều khiển logic lập trình
+HMI|Giao diện người – máy
+SCADA|Hệ thống giám sát, điều khiển và thu thập dữ liệu
+DCS|Hệ thống điều khiển phân tán
+Sensor|Cảm biến
+Actuator|Cơ cấu chấp hành
+Transducer|Bộ chuyển đổi tín hiệu
+Transmitter|Bộ truyền tín hiệu
+Encoder|Bộ mã hoá vòng quay / vị trí
+Proximity sensor|Cảm biến tiệm cận
+Limit switch|Công tắc hành trình
+Relay|Rơ-le
+Contactor|Khởi động từ (công tắc tơ)
+Circuit breaker|Áp-tô-mát, máy cắt
+Inverter (VFD)|Biến tần
+Servo motor|Động cơ servo
+Stepper motor|Động cơ bước
+Solenoid valve|Van điện từ
+Pneumatic cylinder|Xi lanh khí nén
+Hydraulic|Thuỷ lực
+Conveyor|Băng tải
+Feedback|Phản hồi
+Closed-loop control|Điều khiển vòng kín
+Open-loop control|Điều khiển vòng hở
+Setpoint|Giá trị đặt
+Process variable|Biến quá trình
+PID controller|Bộ điều khiển tỉ lệ – tích phân – vi phân
+Overshoot|Độ vọt lố
+Steady-state error|Sai số xác lập
+Ladder diagram|Ngôn ngữ lập trình dạng thang (LAD)
+Function block|Khối chức năng
+Interlock|Khoá liên động
+Emergency stop|Dừng khẩn cấp
+Wiring diagram|Sơ đồ đấu dây
+Analog signal|Tín hiệu tương tự
+Digital signal|Tín hiệu số
+Fieldbus|Mạng truyền thông công nghiệp cấp trường
+Commissioning|Chạy thử, đưa vào vận hành
+Maintenance|Bảo trì
+Industrial robot|Robot công nghiệp`.split('\n').map(s=>{const[title,body]=s.split('|');return{title,body}});
+const $=s=>document.querySelector(s);
+let news=[];
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
+function el(tag,text,parent){const e=document.createElement(tag);if(text)e.textContent=text;parent.append(e);return e}
+function list(id,items,empty){const box=$(id);box.textContent='';
+  for(const x of items){const a=el('article','',box);el('h3',x.title,a);el('p',x.body,a);
+    if(/^https?:\/\//.test(x.link||'')){const l=el('a','Xem nguồn',a);l.href=x.link;l.target='_blank';l.rel='noopener'}
+    if(x.date)el('small',' '+x.date,a)}
+  if(!items.length)el('p',empty,box).className='m'}
+function render(){
+  list('#lNews',news,'Chưa có tin nào.');
+  const q=norm($('#q').value.trim());
+  list('#lDict',BASE.filter(t=>norm(t.title+' '+t.body).includes(q)).sort((a,b)=>a.title.localeCompare(b.title)),'Không tìm thấy từ này.')}
+$('#nav').onclick=e=>{const t=e.target.dataset.t;if(!t)return;
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+  document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==t)};
+$('#q').oninput=render;
+const load=f=>fetch(f,{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[]);
+render();
+Promise.all([load('tin-rieng.json'),load('news.json')]).then(([a,b])=>{news=[...a,...b];render()});
+
+// Cộng đồng: điền 2 giá trị lấy từ Firebase (Project settings)
+const PROJECT_ID='DIEN_PROJECT_ID', API_KEY='DIEN_WEB_API_KEY';
+const API='https://firestore.googleapis.com/v1/projects/'+PROJECT_ID+'/databases/(default)/documents/posts?key='+API_KEY;
+const say=t=>{$('#status').textContent=t;$('#status').hidden=!t};
+async function loadPosts(){
+  try{const r=await fetch(API+'&orderBy=at%20desc&pageSize=50',{cache:'no-store'});if(!r.ok)throw 0;
+    const docs=(await r.json()).documents||[];
+    list('#lPosts',docs.map(d=>{const f=d.fields;return{title:f.title.stringValue,body:f.body.stringValue,
+      date:f.author.stringValue+', '+new Date(+f.at.integerValue).toLocaleString('vi-VN')}}),'Chưa có bài viết nào.')}
+  catch{$('#lPosts').textContent='Chưa tải được bài viết.'}}
+$('#fPosts').onsubmit=async e=>{
+  e.preventDefault();const form=e.target,btn=form.querySelector('button');btn.disabled=true;
+  const fields={at:{integerValue:String(Date.now())}};
+  for(const[k,v]of new FormData(form))fields[k]={stringValue:v};
+  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields})});
+    if(!r.ok)throw 0;form.reset();say('');await loadPosts()}
+  catch{say('Không đăng được. Vui lòng thử lại sau.')}
+  btn.disabled=false};
+loadPosts();
+</script>
+</body>
+</html>
