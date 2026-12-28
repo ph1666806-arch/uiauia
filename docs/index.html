@@ -181,5 +181,64 @@ fetch(DB+'?pageSize=300&key='+API_KEY,{cache:'no-store'}).then(r=>r.json()).then
 }).catch(()=>{});
 })();
 </script>
+  <script>
+(()=>{
+const form=$('#fPosts'), old=$('#lPosts');
+const file=document.createElement('input');
+file.type='file'; file.accept='image/*'; file.setAttribute('aria-label','Chọn ảnh');
+form.querySelector('button').before(file);
+const box=document.createElement('div'); old.after(box); old.hidden=true;
+
+async function shrink(f){
+  const img=await createImageBitmap(f);
+  let size=1000;
+  while(size>=300){
+    const k=Math.min(1,size/Math.max(img.width,img.height));
+    const c=document.createElement('canvas');
+    c.width=Math.round(img.width*k); c.height=Math.round(img.height*k);
+    const g=c.getContext('2d');
+    g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height);
+    g.drawImage(img,0,0,c.width,c.height);
+    const url=c.toDataURL('image/jpeg',0.7);
+    if(url.length<=400000)return url;
+    size-=200;
+  }
+  throw 0;
+}
+async function load(){
+  try{
+    const r=await fetch(API+'&orderBy=at%20desc&pageSize=20',{cache:'no-store'});
+    if(!r.ok)throw 0;
+    const docs=(await r.json()).documents||[];
+    box.textContent='';
+    for(const d of docs){
+      const f=d.fields, a=el('article','',box);
+      el('h3',f.title.stringValue,a); el('p',f.body.stringValue,a);
+      const src=f.image&&f.image.stringValue;
+      if(src&&src.startsWith('data:image/jpeg')){
+        const i=el('img','',a); i.src=src; i.alt='Ảnh trong bài viết';
+        i.style.cssText='display:block;max-width:100%;border-radius:6px';
+      }
+      el('small',f.author.stringValue+', '+new Date(+f.at.integerValue).toLocaleString('vi-VN'),a);
+    }
+    if(!docs.length)el('p','Chưa có bài viết nào.',box);
+  }catch{box.textContent='Chưa tải được bài viết.'}
+}
+form.onsubmit=async e=>{
+  e.preventDefault();
+  const btn=form.querySelector('button'); btn.disabled=true; say('');
+  try{
+    const fields={at:{integerValue:String(Date.now())}};
+    for(const n of ['author','title','body'])fields[n]={stringValue:form.elements[n].value};
+    if(file.files[0])fields.image={stringValue:await shrink(file.files[0])};
+    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields})});
+    if(!r.ok)throw 0;
+    form.reset(); await load();
+  }catch{say('Không đăng được. Hãy thử ảnh khác (JPG, PNG) hoặc thử lại sau.')}
+  btn.disabled=false;
+};
+load();
+})();
+</script>
 </body>
 </html>
