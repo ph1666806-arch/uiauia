@@ -1,5 +1,35 @@
 [
  {
+  "title": "Hai sinh viên hack thành công ăng-ten Starlink",
+  "body": "Hai sinh viên người Áo đã phát hiện ra lỗ hổng bảo mật nghiêm trọng trong hệ thống ăng-ten tín hiệu vệ tinh Starlink do SpaceX sản xuất. Thông qua lỗ hổng này, họ đã thành công giành được quyền kiểm soát thiết bị mà hoàn toàn không cần phải tiếp cận trực tiếp.",
+  "link": "https://vnexpress.net/hai-sinh-vien-hack-thanh-cong-ang-ten-starlink-5161534.html",
+  "date": "29/12/2026"
+ },
+ {
+  "title": "Trung Quốc thử nghiệm 'đũa gắp' tên lửa 100 tấn",
+  "body": "Công ty Astronstone đang tiến hành thử nghiệm cánh tay bắt tên lửa giữa không trung. Mục đích của công nghệ này là loại bỏ càng đáp nhằm giảm trọng lượng và chi phí thu hồi tên lửa.",
+  "link": "https://vnexpress.net/trung-quoc-thu-nghiem-dua-gap-ten-lua-100-tan-5161413.html",
+  "date": "29/12/2026"
+ },
+ {
+  "title": "Phát hiện 28 lỗ hổng Zero-Day trong chưa đầy hai ngày: Bảo mật robot có đang theo kịp?",
+  "body": "VicOne đã phát hiện 28 lỗ hổng zero-day trong chưa đầy hai ngày bằng cách sử dụng nghiên cứu hỗ trợ bởi trí tuệ nhân tạo (AI) trên các hệ sinh thái AI vật lý, bao gồm các dự án từ Google, NVIDIA và Meta. Những điểm yếu này xuất hiện ở các giai đoạn phát triển, huấn luyện, mô phỏng và vận hành robot, đặt ra yêu cầu cấp thiết cho các đội ngũ trong việc phản ứng nhanh chóng và đánh giá mức độ ảnh hưởng đến an toàn của robot.",
+  "link": "https://spectrum.ieee.org/zero-day-robotics-vulnerabilities-vicone-security",
+  "date": "29/12/2026"
+ },
+ {
+  "title": "Tại sao Skydio lại chế tạo một chiếc drone bất đối xứng",
+  "body": "Skydio đã ra mắt F10 Lightrunner, một mẫu drone camera cánh cố định có thiết kế bất đối xứng kỳ lạ nhằm phục vụ các nhiệm vụ triển khai tự động và bay tốc độ cao. Thiết kế đặt camera ở đầu cánh giúp giải quyết vấn đề bị cánh hoặc đuôi che khuất tầm nhìn khi drone quay vòng ở độ cao thấp, tương tự như nguyên lý của một số máy bay bất đối xứng trong lịch sử.",
+  "link": "https://spectrum.ieee.org/skydio-f10-lightrunner-asymmetrical-drone",
+  "date": "29/12/2026"
+ },
+ {
+  "title": "Video Friday: NASA PROMISEs a New Moon Rover",
+  "body": "Chuyên mục Video Friday tuần này giới thiệu các video robot đặc sắc do IEEE Spectrum tổng hợp, bao gồm dự án xe tự hành chạy bằng năng lượng hạt nhân PROMISE của NASA nhằm khám phá cực Nam của Mặt Trăng. Bên cạnh đó, bản tin còn đề cập đến các thử nghiệm gắn bánh xe cho robot hình người Atlas của Boston Dynamics và thành tựu lắp ráp tự động trong không gian từ chương trình NOM4D của DARPA.",
+  "link": "https://spectrum.ieee.org/video-friday-moon-rover-promise",
+  "date": "29/12/2026"
+ },
+ {
   "title": "Bị AI thay thế thành Từ của năm 2026 tại Nhật Bản",
   "body": "Sanseido, nhà xuất bản từ điển lớn nhất Nhật Bản, đã chọn \"gyurareru\" làm từ của năm. Đây là một tiếng lóng trên Internet dùng để chỉ những người bị trí tuệ nhân tạo (AI) thay thế trong công việc.",
   "link": "https://vnexpress.net/bi-ai-thay-the-thanh-tu-cua-nam-2026-tai-nhat-ban-5161153.html",
