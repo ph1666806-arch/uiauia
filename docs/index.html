@@ -34,6 +34,7 @@ small,.m{color:var(--mute)}
 <button data-t="dict">Từ vựng chuyên ngành</button>
 <button data-t="posts">Cộng đồng</button>
 <button type="button" data-tab="career">Định hướng nghề & AI</button>
+<button type="button" data-tab="video">Tìm video từ AI</button>
 </nav>
 </div></header>
 <main class="w">
@@ -266,106 +267,44 @@ load();
     </div>
   </form>
 </section>
-  <script>
-const careerBtn = document.querySelector('[data-tab="career"]');
-const careerSec = document.querySelector('#career');
+  <section id="video" style="display:none; padding:16px 0;">
+  <h2>🎥 Tìm video từ AI</h2>
+  <p style="font-size:14px; opacity:0.85;">
+    Nhập chủ đề công nghệ/tự động hóa bạn muốn học (ví dụ: <i>lập trình PLC S7-1200 cơ bản</i>, <i>đấu nối biến tần ABB</i>, <i>SCADA WinCC</i>...):
+  </p>
+  <div style="display:flex; gap:8px; flex-wrap:wrap; margin:12px 0;">
+    <input id="video-query" type="text" placeholder="Nhập chủ đề cần tìm video..." style="flex:1; min-width:220px; padding:10px; border-radius:6px; border:1px solid #666;">
+    <button id="btn-find-video" type="button" style="padding:10px 16px; border-radius:6px; cursor:pointer;">Tìm link video</button>
+  </div>
+  <div id="video-result" style="margin-top:12px;"></div>
+</section>
+<script>
+const customTabs = {
+  career: document.querySelector('#career'),
+  video: document.querySelector('#video')
+};
 const allSections = document.querySelectorAll('main > section, section[id]');
 
-if (careerBtn && careerSec) {
-  // Khi bấm vào nút tab "Định hướng nghề & AI"
-  careerBtn.addEventListener('click', () => {
+Object.entries(customTabs).forEach(([tabName, sec]) => {
+  const btn = document.querySelector(`[data-tab="${tabName}"]`);
+  if (!btn || !sec) return;
+  btn.addEventListener('click', () => {
     allSections.forEach(s => {
-      s.style.display = (s.id === 'career') ? 'block' : 'none';
+      s.style.display = (s === sec) ? 'block' : 'none';
     });
   });
+});
 
-  // Khi bấm vào 3 nút tab cũ thì ẩn #career đi
-  document.querySelectorAll('nav button, header button, [data-tab]').forEach(btn => {
-    if (btn !== careerBtn) {
-      btn.addEventListener('click', () => {
-        careerSec.style.display = 'none';
+document.querySelectorAll('nav button, header button, [data-tab]').forEach(btn => {
+  const tab = btn.getAttribute('data-tab');
+  if (tab !== 'career' && tab !== 'video') {
+    btn.addEventListener('click', () => {
+      Object.values(customTabs).forEach(sec => {
+        if (sec) sec.style.display = 'none';
       });
-    }
-  });
-}
-</script>
-  <script type="module">
-  import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js';
-  import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'https://www.gstatic.com/firebasejs/12.4.0/firebase-app-check.js';
-  import { getAI, getGenerativeModel, GoogleAIBackend } from 'https://www.gstatic.com/firebasejs/12.4.0/firebase-ai.js';
-
-  const firebaseConfig = {
-    apiKey: 'AIzaSyBT4KZO7afWdVCHN7v-CMBdkBRPBPQebgg',
-    projectId: 'tu-dong-hoa-cfef8',
-    appId: '1:936077725840:web:d2d60fe439722549dc8815'
-  };
-
-  const RECAPTCHA_SITE_KEY = '6LefXFQuAAAAAHhbpnSsvGci408D-j9QuKGJfApX';
-
-  const app = initializeApp(firebaseConfig);
-  initializeAppCheck(app, {
-    provider: new ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY),
-    isTokenAutoRefreshEnabled: true
-  });
-
-  const model = getGenerativeModel(getAI(app, { backend: new GoogleAIBackend() }), {
-    model: 'gemini-3.5-flash-lite'
-  });
-
-  const sec = document.querySelector('#career');
-  const form = sec ? sec.querySelector('form') : null;
-
-  if (!sec || !form) {
-    console.warn('Chưa tìm thấy phần #career hoặc thẻ <form> bên trong.');
-  } else {
-    const box = document.createElement('article');
-    box.innerHTML = `
-      <h3>Hỏi AI định hướng</h3>
-      <textarea rows="4" maxlength="1500" placeholder="Kể về bạn: ngành học, năm mấy, sở thích, điểm mạnh, điểm yếu, mong muốn. Không ghi họ tên, số điện thoại."></textarea>
-      <br>
-      <button type="button" class="p">Nhờ AI tư vấn</button>
-      <p style="white-space: pre-wrap;"></p>
-    `;
-    sec.append(box);
-
-    const text = box.querySelector('textarea');
-    const btn = box.querySelector('button');
-    const out = box.querySelector('p');
-
-    btn.onclick = async () => {
-      const picked = [...form.querySelectorAll('input:checked')].map(i =>
-        (i.name === 's' ? 'Ưu: ' : 'Nhược: ') + i.parentElement.textContent.trim()
-      );
-
-      if (!text.value.trim() && !picked.length) {
-        out.textContent = 'Hãy chọn hoặc viết về bản thân trước.';
-        return;
-      }
-
-      const yearText = form.elements.y?.selectedOptions?.[0]?.text || 'Chưa rõ';
-
-      btn.disabled = true;
-      out.textContent = 'AI đang suy nghĩ…';
-
-      try {
-        const prompt =
-          'Bạn là cố vấn hướng nghiệp cho sinh viên ngành tự động hoá ở Việt Nam. ' +
-          'Trả lời tiếng Việt, ngắn gọn, không dùng ký hiệu markdown. ' +
-          'Đề xuất 2 hướng nghề kèm lý do, cách khắc phục nhược điểm, và lịch trình 6 tháng theo từng giai đoạn. ' +
-          'Thiếu thông tin thì nói rõ.\n' +
-          'Trình độ: ' + yearText + '\n' +
-          picked.join('\n') + '\n' +
-          'Sinh viên tự kể: ' + text.value;
-
-        const r = await model.generateContent(prompt);
-        out.textContent = r.response.text();
-      } catch (e) {
-        console.error(e);
-        out.textContent = 'Chưa gọi được AI. Bấm F12 -> Console để xem lỗi.';
-      }
-      btn.disabled = false;
-    };
+    });
   }
+});
 </script>
 </body>
 </html>
