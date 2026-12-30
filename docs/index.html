@@ -306,5 +306,40 @@ document.querySelectorAll('nav button, header button, [data-tab]').forEach(btn =
   }
 });
 </script>
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const videoInput = document.getElementById("video-query");
+  const videoBtn = document.getElementById("btn-find-video");
+  const videoResult = document.getElementById("video-result");
+  if (!videoBtn || !videoInput || !videoResult) return;
+
+  videoBtn.addEventListener("click", () => {
+    const topic = videoInput.value.trim();
+    if (!topic) {
+      videoResult.innerHTML = '<p style="color:#facc15;">Vui lòng nhập chủ đề cần tìm.</p>';
+      return;
+    }
+
+    const keywords = [
+      { title: "Tổng quan & cơ bản", q: `${topic} tutorial` },
+      { title: "Thực hành đấu nối / cài đặt", q: `${topic} wiring setup` },
+      { title: "Lập trình / cấu hình chi tiết", q: `${topic} programming guide` },
+      { title: "Bài giảng tiếng Việt", q: `${topic} huong dan` }
+    ];
+
+    videoResult.innerHTML = keywords.map(item => {
+      const url = `https://www.youtube.com/results?search_query=${encodeURIComponent(item.q)}`;
+      return `
+        <div style="margin:10px 0;padding:10px;background:rgba(255,255,255,0.05);border-radius:6px;">
+          <strong>${item.title}</strong><br>
+          <a href="${url}" target="_blank" rel="noopener" style="color:#60a5fa;">
+            ▶️ Mở YouTube: "${item.q}"
+          </a>
+        </div>
+      `;
+    }).join("");
+  });
+});
+</script>
 </body>
 </html>
