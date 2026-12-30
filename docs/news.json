@@ -1,5 +1,41 @@
 [
  {
+  "title": "Robot hình người lùi một bước với thiết kế chân",
+  "body": "Dù có nhiều màn trình diễn ấn tượng, robot hình người đi bằng chân vẫn chưa được thương mại hóa rộng rãi do chi phí cao, độ phức tạp và rủi ro té ngã gây nguy hiểm cho con người. Để giải quyết vấn đề này, một số công ty như Walden Robotics đang chuyển sang phát triển robot có phần thân trên giống con người nhưng sử dụng bánh xe thay vì chân để dễ dàng triển khai hơn trong các nhà máy và kho hàng.",
+  "link": "https://spectrum.ieee.org/wheeled-humanoid-robot",
+  "date": "30/12/2026"
+ },
+ {
+  "title": "Video Thứ Sáu: Robot Bốn Chân Địa Hình Gắn Cánh Tay",
+  "body": "Video Thứ Sáu tuần này giới thiệu các video robot đặc sắc do IEEE Spectrum tổng hợp, bao gồm Kyon - robot bốn chân mô-đun gắn hai tay mới của IIT dành cho các tình huống khẩn cấp. Ngoài ra, bản tin còn đề cập đến việc Mini Pupper 4 ra mắt trên Kickstarter, GENE.01 chuyển sang giai đoạn sản xuất thương mại và khung điều khiển SuperSafe giúp robot hình người thực hiện chuyển động an toàn.",
+  "link": "https://spectrum.ieee.org/video-friday-quadruped-robot-arms",
+  "date": "30/12/2026"
+ },
+ {
+  "title": "Robot Hình Người Chơi Bóng Bàn Là Bước Đột Phá Lớn",
+  "body": "Hệ thống robot hình người SMASH, do các nhà nghiên cứu từ Đại học Hồng Kông và Kinetix phát triển, là robot đầu tiên chơi bóng bàn chỉ dựa vào camera gắn trên người mà không cần hệ thống ghi lại chuyển động bên ngoài. Thành tựu này giúp giảm chi phí triển khai, mở rộng khả năng hoạt động của robot trong các môi trường như kho hàng, vùng thảm họa hoặc gia đình. Với tốc độ xử lý từ nhận thức đến hành động dưới 20 mili-giây, robot có thể phản ứng linh hoạt với quả bóng bay nhanh trong các điều kiện thực tế.",
+  "link": "https://spectrum.ieee.org/ping-pong-humanoid-robot",
+  "date": "30/12/2026"
+ },
+ {
+  "title": "Ứng dụng robot, AI, Trung Quốc vượt 200 tỷ bưu kiện",
+  "body": "Ngành chuyển phát nhanh Trung Quốc đã lột xác thành chuỗi cung ứng tự động hóa khép kín nhờ đưa robot AI và phương tiện không người lái vào vận hành. Sự thay đổi này giúp chuyển đổi từ một kênh giao nhận thông thường thành hệ thống công nghệ cao.",
+  "link": "https://vnexpress.net/ung-dung-robot-ai-trung-quoc-vuot-200-ty-buu-kien-5161159.html",
+  "date": "30/12/2026"
+ },
+ {
+  "title": "Robot 'sâu cát' tự động thám hiểm dưới lòng đất",
+  "body": "Các nhà nghiên cứu Thụy Sĩ đang phát triển một loại robot có khả năng tự di chuyển trong lòng đất để thu thập dữ liệu địa chất. Công nghệ này được thiết kế nhằm ứng dụng tại những địa điểm mà các loại máy khoan thông thường khó có thể sử dụng.",
+  "link": "https://vnexpress.net/robot-sau-cat-tu-dong-tham-hiem-duoi-long-dat-5160990.html",
+  "date": "30/12/2026"
+ },
+ {
+  "title": "Bệnh viện Việt Nam đầu tiên nối vòi trứng bằng robot Da Vinci Xi",
+  "body": "Một bệnh nhân đến từ Đài Loan, Trung Quốc từng triệt sản 10 năm đã được vi phẫu nối vòi trứng thành công bằng robot Da Vinci Xi tại Bệnh viện Tâm Anh TP HCM. Kỹ thuật hiện đại này mở ra cơ hội mang thai tự nhiên cho người bệnh.",
+  "link": "https://vnexpress.net/benh-vien-viet-nam-dau-tien-noi-voi-trung-bang-robot-da-vinci-xi-5160351.html",
+  "date": "30/12/2026"
+ },
+ {
   "title": "Video Friday: Chúc Mừng Lễ Hội Robot 2026!",
   "body": "Video Friday tuần này mang đến tuyển tập các video robot thú vị nhân dịp lễ hội từ các viện nghiên cứu và trường đại học. Các đoạn phim ghi lại nhiều khoảnh khắc hài hước và sáng tạo của robot như chó robot Spot nhận quà Giáng sinh, robot của FZI chuẩn bị giao hàng, hay drone Voliro T trượt băng ở Zürich.",
   "link": "https://spectrum.ieee.org/video-friday-christmas-robot-2026",
