@@ -240,5 +240,83 @@ form.onsubmit=async e=>{
 load();
 })();
 </script>
+  <script type="module">
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js';
+  import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'https://www.gstatic.com/firebasejs/12.4.0/firebase-app-check.js';
+  import { getAI, getGenerativeModel, GoogleAIBackend } from 'https://www.gstatic.com/firebasejs/12.4.0/firebase-ai.js';
+
+  const firebaseConfig = {
+    apiKey: 'AIzaSyBT4KZO7afWdVCHN7v-CMBdkBRPBPQebgg',
+    projectId: 'tu-dong-hoa-cfef8',
+    appId: '1:936077725840:web:d2d60fe439722549dc8815'
+  };
+
+  const RECAPTCHA_SITE_KEY = '6LefXFQuAAAAAHhbpnSsvGci408D-j9QuKGJfApX';
+
+  const app = initializeApp(firebaseConfig);
+  initializeAppCheck(app, {
+    provider: new ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY),
+    isTokenAutoRefreshEnabled: true
+  });
+
+  const model = getGenerativeModel(getAI(app, { backend: new GoogleAIBackend() }), {
+    model: 'gemini-3.5-flash-lite'
+  });
+
+  const sec = document.querySelector('#career');
+  const form = sec ? sec.querySelector('form') : null;
+
+  if (!sec || !form) {
+    console.warn('Chưa tìm thấy phần #career hoặc thẻ <form> bên trong.');
+  } else {
+    const box = document.createElement('article');
+    box.innerHTML = `
+      <h3>Hỏi AI định hướng</h3>
+      <textarea rows="4" maxlength="1500" placeholder="Kể về bạn: ngành học, năm mấy, sở thích, điểm mạnh, điểm yếu, mong muốn. Không ghi họ tên, số điện thoại."></textarea>
+      <br>
+      <button type="button" class="p">Nhờ AI tư vấn</button>
+      <p style="white-space: pre-wrap;"></p>
+    `;
+    sec.append(box);
+
+    const text = box.querySelector('textarea');
+    const btn = box.querySelector('button');
+    const out = box.querySelector('p');
+
+    btn.onclick = async () => {
+      const picked = [...form.querySelectorAll('input:checked')].map(i =>
+        (i.name === 's' ? 'Ưu: ' : 'Nhược: ') + i.parentElement.textContent.trim()
+      );
+
+      if (!text.value.trim() && !picked.length) {
+        out.textContent = 'Hãy chọn hoặc viết về bản thân trước.';
+        return;
+      }
+
+      const yearText = form.elements.y?.selectedOptions?.[0]?.text || 'Chưa rõ';
+
+      btn.disabled = true;
+      out.textContent = 'AI đang suy nghĩ…';
+
+      try {
+        const prompt =
+          'Bạn là cố vấn hướng nghiệp cho sinh viên ngành tự động hoá ở Việt Nam. ' +
+          'Trả lời tiếng Việt, ngắn gọn, không dùng ký hiệu markdown. ' +
+          'Đề xuất 2 hướng nghề kèm lý do, cách khắc phục nhược điểm, và lịch trình 6 tháng theo từng giai đoạn. ' +
+          'Thiếu thông tin thì nói rõ.\n' +
+          'Trình độ: ' + yearText + '\n' +
+          picked.join('\n') + '\n' +
+          'Sinh viên tự kể: ' + text.value;
+
+        const r = await model.generateContent(prompt);
+        out.textContent = r.response.text();
+      } catch (e) {
+        console.error(e);
+        out.textContent = 'Chưa gọi được AI. Bấm F12 -> Console để xem lỗi.';
+      }
+      btn.disabled = false;
+    };
+  }
+</script>
 </body>
 </html>
