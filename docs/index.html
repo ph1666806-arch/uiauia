@@ -33,6 +33,7 @@ small,.m{color:var(--mute)}
 <button data-t="news" aria-selected="true">Tin công nghệ</button>
 <button data-t="dict">Từ vựng chuyên ngành</button>
 <button data-t="posts">Cộng đồng</button>
+<button type="button" data-tab="career">Định hướng nghề & AI</button>
 </nav>
 </div></header>
 <main class="w">
@@ -240,7 +241,54 @@ form.onsubmit=async e=>{
 load();
 })();
 </script>
-  <section id="career"><form>...</form></section>
+  <section id="career" style="display:none; padding:16px 0;">
+  <h2>Định hướng nghề nghiệp</h2>
+  <form>
+    <label>Trình độ:
+      <select name="y">
+        <option>Năm 1</option>
+        <option>Năm 2</option>
+        <option>Năm 3</option>
+        <option>Năm 4 / Sắp ra trường</option>
+      </select>
+    </label>
+    <div style="margin:12px 0;">
+      <p><strong>Ưu điểm:</strong></p>
+      <label><input type="checkbox" name="s"> Thích thực hành, lắp mạch / PLC</label><br>
+      <label><input type="checkbox" name="s"> Tư duy logic, lập trình tốt</label><br>
+      <label><input type="checkbox" name="s"> Giao tiếp, làm việc nhóm tốt</label>
+    </div>
+    <div style="margin:12px 0;">
+      <p><strong>Nhược điểm:</strong></p>
+      <label><input type="checkbox" name="w"> Tiếng Anh chưa tốt</label><br>
+      <label><input type="checkbox" name="w"> Chưa có nhiều kinh nghiệm dự án</label><br>
+      <label><input type="checkbox" name="w"> Ngại đọc tài liệu kỹ thuật dài</label>
+    </div>
+  </form>
+</section>
+  <script>
+const careerBtn = document.querySelector('[data-tab="career"]');
+const careerSec = document.querySelector('#career');
+const allSections = document.querySelectorAll('main > section, section[id]');
+
+if (careerBtn && careerSec) {
+  // Khi bấm vào nút tab "Định hướng nghề & AI"
+  careerBtn.addEventListener('click', () => {
+    allSections.forEach(s => {
+      s.style.display = (s.id === 'career') ? 'block' : 'none';
+    });
+  });
+
+  // Khi bấm vào 3 nút tab cũ thì ẩn #career đi
+  document.querySelectorAll('nav button, header button, [data-tab]').forEach(btn => {
+    if (btn !== careerBtn) {
+      btn.addEventListener('click', () => {
+        careerSec.style.display = 'none';
+      });
+    }
+  });
+}
+</script>
   <script type="module">
   import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js';
   import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'https://www.gstatic.com/firebasejs/12.4.0/firebase-app-check.js';
