@@ -1,5 +1,29 @@
 [
  {
+  "title": "Lý do AI khiến ổ cứng HDD khan hàng",
+  "body": "Cơn sốt trí tuệ nhân tạo (AI) đang làm gián đoạn thị trường phần cứng, khiến ngay cả ổ cứng HDD - công nghệ đã có tuổi đời 70 năm - cũng rơi vào tình trạng khan hiếm và tăng giá nhiều lần. Sự bùng nổ này không chỉ tác động đến các linh kiện hiện đại như chip nhớ RAM hay ổ SSD mà còn lan rộng ra cả những thiết bị lưu trữ truyền thống.",
+  "link": "https://vnexpress.net/ly-do-ai-khien-o-cung-hdd-khan-hang-5161484.html",
+  "date": "30/12/2026"
+ },
+ {
+  "title": "Liệu robot chủ động có giải quyết được vấn đề mở rộng quy mô dữ liệu của ngành robot?",
+  "body": "Nhiều công ty robot đang đầu tư mạnh mẽ vào dữ liệu từ các thao tác của con người với niềm tin điều này sẽ giải quyết các bài toán khó nhất, nhưng hiệu quả thực sự vẫn là một câu hỏi lớn. Để khắc phục những hạn chế của phương pháp dựa trên dữ liệu, Đại học California tại Berkeley và Nvidia đã công bố một cách tiếp cận mới gọi là robot chủ động. Kỹ thuật này sử dụng các công cụ lập trình AI mới nhất để viết mã dễ đọc đối với con người, hoàn toàn không cần đến dữ liệu hay con người.",
+  "link": "https://spectrum.ieee.org/agentic-robotics",
+  "date": "30/12/2026"
+ },
+ {
+  "title": "Video Friday: Robot gia đình điều khiển bằng cáp quy mô phòng giúp dọn dẹp",
+  "body": "Video Friday tuần này mang đến tuyển tập các video về robot thú vị từ IEEE Spectrum, bao gồm robot Stringman của Neufangled Robotics và các nội dung kỷ niệm Halloween từ nhiều công ty như Agility Robotics, Flexiv, HEBI Robotics, cùng các phòng thí nghiệm nghiên cứu khác. Mục này cũng cập nhật lịch trình các sự kiện robot sắp tới như CoRL 2026 và Humanoids 2026.",
+  "link": "https://spectrum.ieee.org/video-friday-home-cable-robot",
+  "date": "30/12/2026"
+ },
+ {
+  "title": "Cảng drone và những phiền toái cho khu dân cư",
+  "body": "Gia đình Rick và Marcia LeCompte cùng những người hàng xóm tại Baton Rouge, Louisiana cảm thấy khó chịu và kiệt sức vì tiếng vo ve liên tục, giống như tiếng máy cắt cỏ, phát ra từ các drone giao hàng MK30 của Amazon Prime Air. Tiếng ồn này không chỉ làm giảm thời gian sinh hoạt ngoài trời của người dân mà còn khiến các loài chim diều hâu rời đi, đồng thời dấy lên nhiều lo ngại về an ninh và sự riêng tư.",
+  "link": "https://spectrum.ieee.org/drone-delivery-noise",
+  "date": "30/12/2026"
+ },
+ {
   "title": "Hai sinh viên hack thành công ăng-ten Starlink",
   "body": "Hai sinh viên người Áo đã phát hiện ra lỗ hổng bảo mật nghiêm trọng trong hệ thống ăng-ten tín hiệu vệ tinh Starlink do SpaceX sản xuất. Thông qua lỗ hổng này, họ đã thành công giành được quyền kiểm soát thiết bị mà hoàn toàn không cần phải tiếp cận trực tiếp.",
   "link": "https://vnexpress.net/hai-sinh-vien-hack-thanh-cong-ang-ten-starlink-5161534.html",
