@@ -1,5 +1,41 @@
 [
  {
+  "title": "TARSBOT Đưa Trí Tuệ Nhân Tạo Hiện Thân Từ Trình Diễn Ra Nhà Máy",
+  "body": "TARSBOT đang thúc đẩy quá trình chuyển đổi trí tuệ nhân tạo hiện thân (embodied AI) từ các màn trình diễn sang môi trường sản xuất thực tế. Đội ngũ của TARSBOT đã phát triển mô hình nền tảng AWE (AI World Engine) dành cho thế giới vật lý thay vì chỉ thế giới thông tin. Thông qua hợp tác với Aptiv, TARSBOT đang triển khai 100 robot dòng A trong các nhà máy thông minh để phục vụ nhiều quy trình sản xuất khác nhau.",
+  "link": "https://spectrum.ieee.org/tarsbot-embodied-ai-factory-robots",
+  "date": "31/12/2026"
+ },
+ {
+  "title": "Video Thứ Sáu: Kangaroo Vui Đùa Trên Bãi Biển",
+  "body": "Chuyên mục Video Thứ Sáu tuần này giới thiệu các video robot đặc sắc từ IEEE Spectrum, bao gồm robot Kangaroo thử nghiệm trên nhiều địa hình ngoài trời tại Barcelona nhờ phần cứng bền bỉ và mã nguồn mở pal_mjlab. Bên cạnh đó, Serve Robotics ra mắt mô hình nền tảng không gian chung giúp điều hướng các môi trường phức tạp của con người, cùng các chú robot Microducks hát bài \"Uprising\" của Muse bằng cách tự động đồng bộ qua Bluetooth.",
+  "link": "https://spectrum.ieee.org/video-friday-pal-robotics-kangaroo",
+  "date": "31/12/2026"
+ },
+ {
+  "title": "Thăng trầm của âm thanh robot",
+  "body": "Nhiều robot khoa học viễn tưởng sử dụng âm thanh chức năng, biến đổi và cảm xúc thay cho lời nói để giao tiếp. Các nghiên cứu tại phòng thí nghiệm SHARE của Đại học Oregon State cho thấy việc thay đổi âm thanh không lời của robot, như làm cho cánh tay robot hoặc robot công nghiệp có âm cao hơn, không chỉ làm tăng độ ấm áp xã hội mà còn cải thiện đánh giá của con người về năng lực và sự thoải mái của chúng.",
+  "link": "https://spectrum.ieee.org/robot-sounds",
+  "date": "31/12/2026"
+ },
+ {
+  "title": "Mô hình AI Xiaomi giúp robot hình người tự thích nghi",
+  "body": "Mô hình AI Xiaomi-Robotics-2 hỗ trợ robot hình người hoàn thành hơn 200 nhiệm vụ trong môi trường mới mà không cần huấn luyện trước. Công nghệ này giúp robot nâng cao khả năng tự thích nghi một cách nhanh chóng và hiệu quả.",
+  "link": "https://vnexpress.net/mo-hinh-ai-xiaomi-giup-robot-hinh-nguoi-tu-thich-nghi-5162185.html",
+  "date": "31/12/2026"
+ },
+ {
+  "title": "Công ty Mỹ - Na Uy bắt đầu giao robot hình người giúp việc",
+  "body": "Công ty 1X đã khởi động đợt giao robot hình người NEO đầu tiên nhưng được giới hạn cho bạn bè và người thân. Động thái này nhằm mục đích thu thập phản hồi từ người dùng để cải tiến sản phẩm trong thời gian tới.",
+  "link": "https://vnexpress.net/cong-ty-my-na-uy-bat-dau-giao-robot-hinh-nguoi-giup-viec-5162385.html",
+  "date": "31/12/2026"
+ },
+ {
+  "title": "Robot hình người của VinDynamics phục vụ tại hai trung tâm thương mại lớn",
+  "body": "Bắt đầu từ ngày 31/12, bốn robot Dyno của VinDynamics đã được đưa vào hoạt động tại Vincom Times City và Royal City. Nhiệm vụ chính của các robot này là kiểm tra và cảnh báo các bất thường liên quan đến an toàn cũng như chất lượng biển báo.",
+  "link": "https://vnexpress.net/robot-hinh-nguoi-cua-vindynamics-phuc-vu-tai-hai-trung-tam-thuong-mai-lon-5162347.html",
+  "date": "31/12/2026"
+ },
+ {
   "title": "Robot hình người lùi một bước với thiết kế chân",
   "body": "Dù có nhiều màn trình diễn ấn tượng, robot hình người đi bằng chân vẫn chưa được thương mại hóa rộng rãi do chi phí cao, độ phức tạp và rủi ro té ngã gây nguy hiểm cho con người. Để giải quyết vấn đề này, một số công ty như Walden Robotics đang chuyển sang phát triển robot có phần thân trên giống con người nhưng sử dụng bánh xe thay vì chân để dễ dàng triển khai hơn trong các nhà máy và kho hàng.",
   "link": "https://spectrum.ieee.org/wheeled-humanoid-robot",
