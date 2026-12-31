@@ -385,5 +385,107 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 </script>
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const btn = document.getElementById("btn-career-ai");
+  const resultBox = document.getElementById("career-ai-result");
+  const section = document.getElementById("career");
+  if (!btn || !resultBox || !section) return;
+
+  function collectProfile() {
+    const levelSelect = section.querySelector("select");
+    const level = levelSelect ? levelSelect.value : "Chưa chọn";
+
+    const checked = Array.from(section.querySelectorAll('input[type="checkbox"]:checked'));
+    const strengths = [];
+    const weaknesses = [];
+
+    checked.forEach(cb => {
+      const labelText = (cb.closest("label")?.innerText || cb.parentElement?.innerText || "").trim();
+      if (/tiếng anh|kinh nghiệm|ngại đọc/i.test(labelText)) {
+        weaknesses.push(labelText);
+      } else if (labelText) {
+        strengths.push(labelText);
+      }
+    });
+
+    return { level, strengths, weaknesses };
+  }
+
+  function buildFallbackAdvice({ level, strengths, weaknesses }) {
+    const tracks = [];
+    if (strengths.some(s => /plc|mạch|thực hành/i.test(s))) {
+      tracks.push("Kỹ sư PLC / SCADA / Đấu nối tủ điện & commissioning");
+    }
+    if (strengths.some(s => /logic|lập trình/i.test(s))) {
+      tracks.push("Kỹ sư điều khiển tự động / IIoT / Python-Node.js cho nhà máy");
+    }
+    if (strengths.some(s => /giao tiếp|nhóm/i.test(s))) {
+      tracks.push("Kỹ sư giải pháp / Sales kỹ thuật / Quản lý dự án tự động hóa");
+    }
+    if (!tracks.length) {
+      tracks.push("Kỹ thuật viên bảo trì & vận hành dây chuyền tự động hóa");
+    }
+
+    const fixes = weaknesses.length
+      ? weaknesses.map(w => `Khắc phục "${w}" bằng bài tập ngắn 15–30 phút/ngày.`)
+      : ["Duy trì đọc datasheet tiếng Anh và làm 1 mini-project mỗi học kỳ."];
+
+    return `
+      <div style="padding:14px;border-radius:8px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);line-height:1.6;">
+        <div><strong>Hồ sơ:</strong> ${level}</div>
+        <div><strong>Hướng phù hợp:</strong> ${tracks.join(" · ")}</div>
+        <div style="margin-top:8px;"><strong>Hành động ưu tiên:</strong></div>
+        <ul style="margin:4px 0 0 18px;">${fixes.map(f => `<li>${f}</li>`).join("")}</ul>
+      </div>
+    `;
+  }
+
+  btn.addEventListener("click", async () => {
+    const profile = collectProfile();
+    btn.disabled = true;
+    resultBox.innerHTML = "<p>⏳ Đang phân tích hồ sơ và gọi AI...</p>";
+
+    const prompt = [
+      "Bạn là cố vấn nghề nghiệp ngành Kỹ thuật Điều khiển & Tự động hóa.",
+      `Trình độ: ${profile.level}`,
+      `Ưu điểm: ${profile.strengths.join(", ") || "Chưa chọn"}`,
+      `Nhược điểm: ${profile.weaknesses.join(", ") || "Chưa chọn"}`,
+      "Hãy trả lời ngắn gọn bằng tiếng Việt (HTML đơn giản): 2-3 vị trí phù hợp, kỹ năng cần học tiếp, kế hoạch 3 tháng."
+    ].join("\n");
+
+    try {
+      let text = "";
+      if (typeof window.model !== "undefined" && window.model?.generateContent) {
+        const res = await window.model.generateContent(prompt);
+        text = res?.response?.text?.() || "";
+      } else if (window.GEMINI_API_KEY) {
+        const resp = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(window.GEMINI_API_KEY)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+          }
+        );
+        const data = await resp.json();
+        text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      }
+
+      if (!text) {
+        resultBox.innerHTML = buildFallbackAdvice(profile);
+      } else {
+        const clean = text.replace(/```html|```/g, "").trim();
+        resultBox.innerHTML = `<div style="padding:14px;border-radius:8px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);line-height:1.6;">${clean}</div>`;
+      }
+    } catch (err) {
+      console.error("Career AI error:", err);
+      resultBox.innerHTML = `${buildFallbackAdvice(profile)}<p style="color:#facc15;font-size:13px;margin-top:6px;">Lưu ý: Đang hiển thị gợi ý dự phòng do chưa kết nối được API AI trực tiếp.</p>`;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+});
+</script>
 </body>
 </html>
