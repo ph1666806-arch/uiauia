@@ -1,5 +1,41 @@
 [
  {
+  "title": "Video Friday: Robot Mà Bạn Muốn Ôm",
+  "body": "Video Friday tuần này giới thiệu loạt video robot hấp dẫn, bao gồm Verne Robotics ra mắt Ardan - một robot đa năng thân thiện được thiết kế với sự hợp tác của Heirloom. Bên cạnh đó, Đại học Tokyo giới thiệu robot khuôn mặt lấy cảm hứng từ giải phẫu học với 65 cơ nhân tạo, cùng các nội dung nổi bật từ Viện Nghiên cứu Robotics và AI và Boston Dynamics.",
+  "link": "https://spectrum.ieee.org/video-friday-general-purpose-robot",
+  "date": "01/01/2027"
+ },
+ {
+  "title": "DARPA Thử Thách Các Đội Mang Robot Vào Công Tác Phân Loại Cứu Thương Thảm Họa",
+  "body": "Mười đội đã tham gia cuộc thi kéo dài chín ngày tại Disaster City, Texas, để giành giải thưởng trị giá 2,5 triệu USD trong vòng chung kết Thử thách Triage của DARPA. Sự kiện này tập trung vào việc phát triển robot mặt đất tự trị và máy bay không người lái nhằm hỗ trợ lực lượng ứng phó đầu tiên tìm kiếm và đưa ra quyết định chăm sóc nạn nhân trong các tình huống thương vong hàng loạt.",
+  "link": "https://spectrum.ieee.org/darpa-triage-challenge-final-robots",
+  "date": "01/01/2027"
+ },
+ {
+  "title": "Video Friday: Drone Tự Thu Hẹp Để Vượt Qua Không Gian Hẹp",
+  "body": "Video tuần này giới thiệu các video robot thú vị từ IEEE Spectrum, bao gồm một thiết kế drone có khả năng tự gập thân để bay qua khe hở nhỏ. Bên cạnh đó là TeCoBots, những robot mềm dạng rắn có thể tự động liên kết với nhau để thực hiện các nhiệm vụ phức tạp, và AHEADance, một robot hình người có khả năng tự nhảy theo giai điệu âm nhạc.",
+  "link": "https://spectrum.ieee.org/video-friday-morphing-robots-quadrotor",
+  "date": "01/01/2027"
+ },
+ {
+  "title": "Elon Musk khoe robot hình người tự chơi bóng, bê sofa",
+  "body": "Robot Optimus Gen 3 do Elon Musk giới thiệu có khả năng tự động chơi bóng và phối hợp bê sofa mà hoàn toàn không cần sự điều khiển từ con người.",
+  "link": "https://vnexpress.net/elon-musk-khoe-robot-hinh-nguoi-tu-choi-bong-be-sofa-5162512.html",
+  "date": "01/01/2027"
+ },
+ {
+  "title": "Công ty Trung Quốc ra mắt robot thần tượng",
+  "body": "Công ty Agibot vừa giới thiệu Nora, một robot hình người nữ được thiết kế với khả năng biểu diễn trên sân khấu. Sản phẩm này hướng tới việc phục vụ các hoạt động giải trí và quảng bá.",
+  "link": "https://vnexpress.net/cong-ty-trung-quoc-ra-mat-robot-than-tuong-5162508.html",
+  "date": "01/01/2027"
+ },
+ {
+  "title": "Bệnh viện Tâm Anh đầu tư hàng nghìn tỷ đồng cho y tế công nghệ cao",
+  "body": "Bệnh viện Đa khoa Tâm Anh đã đầu tư gần 2.000 tỷ đồng vào hệ thống xạ trị proton từ Mỹ và tiếp nhận công nghệ tế bào để chữa ung thư. Nhờ đó, bệnh viện liên tục lập kỷ lục về số lượng các ca phẫu thuật được thực hiện bằng robot.",
+  "link": "https://vnexpress.net/benh-vien-tam-anh-dau-tu-hang-nghin-ty-dong-cho-y-te-cong-nghe-cao-5162492.html",
+  "date": "01/01/2027"
+ },
+ {
   "title": "TARSBOT Đưa Trí Tuệ Nhân Tạo Hiện Thân Từ Trình Diễn Ra Nhà Máy",
   "body": "TARSBOT đang thúc đẩy quá trình chuyển đổi trí tuệ nhân tạo hiện thân (embodied AI) từ các màn trình diễn sang môi trường sản xuất thực tế. Đội ngũ của TARSBOT đã phát triển mô hình nền tảng AWE (AI World Engine) dành cho thế giới vật lý thay vì chỉ thế giới thông tin. Thông qua hợp tác với Aptiv, TARSBOT đang triển khai 100 robot dòng A trong các nhà máy thông minh để phục vụ nhiều quy trình sản xuất khác nhau.",
   "link": "https://spectrum.ieee.org/tarsbot-embodied-ai-factory-robots",
